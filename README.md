@@ -1,5 +1,7 @@
 # Sage's Lesson Den
 
+> **Full documentation:** [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) explains how everything works and how to build a Den for another child.
+
 Sage's 4th grade IXL plan as a Next.js app: a Today view, a Catch-up list, and a Week view, with paw-print check-offs that are saved online so they look the same on the tablet and the MacBook.
 
 - Follows the **Mesa Public Schools 2026-27 calendar**: 112 school days, Mon Nov 23, 2026 to Thu May 27, 2027. No school on Nov 11, Nov 25-27 (Thanksgiving), Dec 18 to Jan 1 (winter break), Jan 18 (MLK), Feb 15 (Presidents Day), Mar 8-12 (spring break), Mar 26 (spring holiday) and May 31 (Memorial Day). Early-release days count as school days.

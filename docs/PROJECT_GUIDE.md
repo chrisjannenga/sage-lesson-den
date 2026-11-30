@@ -33,14 +33,14 @@ Each school day lists, in five coloured sections:
 |---|---|---|
 | Math | IXL Arizona Grade 4 math skill plan | "Add mixed numbers with like denominators" (IXL L9M) |
 | Language Arts | IXL Arizona Grade 4 ELA skill plan | "Spell multisyllabic words" (IXL VZF) |
-| Science | IXL Arizona Grade 4 science skill plan | "Identify magnets that attract or repel" (IXL RBM) |
+| Science | All of IXL Grade 4 science (126 skills, includes the 19 in the Arizona plan; switched Nov 30, 2026) | "Identify magnets that attract or repel" (IXL RBM) |
 | Social Studies | IXL Grade 4 social studies (IXL has no Arizona plan) | "Region profile: the Southwest" |
 | Reading & Writing | Made-up tasks, not IXL | Read Warrior Cats 30 min; weekly writing prompt; monthly book report |
 
 The plan for 2026-27:
 
 - **Calendar:** Mesa Public Schools 2026-27. 112 school days, Mon Nov 23, 2026 to Thu May 27, 2027. No school on Nov 11, Nov 25-27, Dec 18 to Jan 1, Jan 18, Feb 15, Mar 8-12, Mar 26 and May 31. Early-release days count as school days.
-- **Only unfinished skills.** Sage's IXL account on Nov 22, 2026 showed 64 math and 48 ELA skills already done, so the plan holds 186 math + 152 ELA + 19 science + 123 social studies = **480 IXL lessons**, about 4.3 per day (5 on Mon/Tue/Fri, 3-4 on Wed/Thu).
+- **Only unfinished skills.** Sage's IXL account on Nov 22, 2026 showed 64 math and 48 ELA skills already done, so the plan holds 186 math + 152 ELA + 126 science + 123 social studies = **587 IXL lessons**, about 5.2 per day (6 on Mon/Tue/Fri, 4-5 on Wed/Thu). Science was the 19 Arizona plan skills until Nov 30, 2026, when it became all of Grade 4 science; the days up to then were kept as they were (see "Frozen days" in section 9).
 - **Reading & Writing:** 112 daily reading items, 24 weekly writing prompts (last school day of each week), 6 monthly book reports (last school day of Dec through May). 142 in all.
 
 Three tabs:
@@ -230,11 +230,13 @@ The website never computes the plan. It only reads `lib/schedule.json`, which is
 |---|---|---|
 | `lessons.json` | `[{subject, category, code, name}]` | All 450 IXL Grade 4 math (250) and ELA (200) skills |
 | `lessons_raw.txt` | `## Subject\|Category` then `CODE\|Name` lines | Same list in text form, as scraped |
-| `sci_raw.txt` | `## Category` then `CODE\|Name` | 19 IXL Arizona Grade 4 science skills |
+| `sci_raw.txt` | `## Category` then `CODE\|Name` | All 126 IXL Grade 4 science skills, in the Grade 4 page's order (the 19 Arizona plan skills until Nov 30, 2026) |
 | `ss_raw.txt` | `## A. Category` then `slug\|Name` | 124 IXL Grade 4 social studies skills |
 | `done_math.txt`, `done_ela.txt` | comma-separated codes | Skills already finished (score + medal on IXL), as of Nov 22, 2026 |
 
-Finished social studies skills are listed in `SS_DONE` inside `build2.py` itself (one as of Nov 22). Nothing in science was finished, so there is no science done list.
+Finished social studies skills are listed in `SS_DONE` inside `build2.py` itself (one as of Nov 22). Nothing in science was finished (checked again on Nov 30, 2026 from her Grade 4 science page), so there is no science done list.
+
+**Frozen days.** `FREEZE_THROUGH` and `handoff/data/frozen_days.json` keep days already lived exactly as they were: their lessons are taken out of the streams and only the rest is spread after that date (set up Nov 30, 2026 when science grew to 126, so Nov 23, 24 and 30 did not change). To re-spread later, copy the newly past days from `lib/schedule.json` into `frozen_days.json` and move `FREEZE_THROUGH`.
 
 **What the script does:**
 

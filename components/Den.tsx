@@ -235,7 +235,7 @@ export default function Den() {
             Language Arts skill plan
           </a>{' '}
           ·{' '}
-          <a href="https://www.ixl.com/science/skill-plans/arizona-science-standards-grade-4" target="_blank" rel="noopener noreferrer">
+          <a href="https://www.ixl.com/science/grade-4" target="_blank" rel="noopener noreferrer">
             Science
           </a>{' '}
           ·{' '}

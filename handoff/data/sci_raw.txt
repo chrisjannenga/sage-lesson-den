@@ -1,24 +1,152 @@
-## Magnets & Electricity
+## Properties of matter
+DGU|Compare properties of objects
+RJ6|Compare properties of materials
+HZ8|Identify and sort solids, liquids, and gases
+V2K|Identify mixtures
+URW|Calculate density
+NFS|Understand conservation of matter using graphs
+## Physical and chemical change
+TLH|Change-of-state diagrams: solid, liquid, and gas
+DTT|Heating, cooling, and changes of state
+2LN|Identify physical and chemical changes
+BY8|Compare physical and chemical changes
+## Force and motion
+XPH|Identify directions of forces
+TNS|How do balanced and unbalanced forces affect motion?
+T5E|How does mass affect force and acceleration?
+JM9|What is gravity?
+8TM|How are speed and energy related?
+## Magnets
 RBM|Identify magnets that attract or repel
 TAY|Label magnets that attract or repel
 ZCE|Compare strengths of magnetic forces
+## Energy
+LXN|Introduction to energy
+CCH|Energy transformation
+## Heat and thermal energy
+TA8|Predict heat flow
+G9Y|Predict temperature changes
+5VM|How is temperature related to thermal energy?
+## Electricity
 MC7|Introduction to static electricity and charged objects
 B6A|Electric circuits
-## Energy Resources
+8QJ|Conductors and insulators
+## Light
+A5S|How do we see objects?
+RTU|How does light travel and interact with matter?
+## Waves and information
+2EF|Compare amplitudes and wavelengths of waves
+HGZ|Communicating with patterns: Morse code
+## Classification
+XLC|Identify living and nonliving things
+7MA|Identify mammals, birds, fish, reptiles, and amphibians
+ADG|Identify vertebrates and invertebrates
+SME|Use evidence to classify mammals, birds, fish, reptiles, and amphibians
+NUA|Use evidence to classify animals
+PUX|Describe, classify, and compare kingdoms
+## Scientific names
+KY6|Identify common and scientific names
+XKL|Origins of scientific names
+PPV|Use scientific names to classify organisms
+## Animals
+7AX|Read and construct animal life cycle diagrams
+MXP|Compare animal life cycles
+DJN|Human organs and their functions
+2KA|Body systems: circulation and respiration
+64B|Body systems: digestion
+UNV|Body systems: removing waste
+M6J|Body systems: perception and motion
+## Plants
+ABW|Classify fruits and vegetables as plant parts
+BSM|Identify plant parts and their functions
+B9H|How do plants make food?
+6A4|Identify flower parts and their functions
+7DH|Describe and construct flowering plant life cycles
+8VZ|Describe and construct conifer life cycles
+## Adaptations
+7GM|Introduction to adaptations
+YU6|Animal adaptations: beaks, mouths, and necks
+GNY|Animal adaptations: feet and limbs
+L5N|Animal adaptations: skins and body coverings
+## Traits and heredity
+93A|What affects traits? Use observations to support a hypothesis
+RGD|Match offspring to parents using inherited traits
+9YK|Identify inherited and acquired traits
+8UB|Inherited and acquired traits: use evidence to support a statement
+9QE|Read a plant pedigree chart
+PKS|Read an animal pedigree chart
+## Cells
+DCE|Identify functions of plant cell parts
+XJ7|Identify functions of animal cell parts
+CKK|Plant cell diagrams: identify parts
+6C4|Animal cell diagrams: identify parts
+5XJ|Plant cell diagrams: label parts
+DXA|Animal cell diagrams: label parts
+XPA|Compare plant and animal cells
+BLB|Cell part functions: true or false
+## Ecosystems
+GMH|Identify ecosystems
+5DV|Describe ecosystems
+MNP|Identify roles in food chains
+E5N|How does matter move in food chains?
+6R8|Interpret food webs
+## Conservation and natural resources
+2VE|Science literacy: how can a community protect sea turtles?
 MCA|Natural energy resources: coal and wind
 BNC|Evaluate natural energy sources
-## Earth's Surface & Fossils
+## Rocks and minerals
 R6N|Changes to Earth's surface: erosion
-XPW|Describe the geosphere, biosphere, hydrosphere, and atmosphere
+3X8|Identify minerals using properties
+3L8|Identify rocks using properties
+B52|How do sedimentary rocks form?
+2UN|Classify rocks as igneous, sedimentary, or metamorphic
+86U|How do rock layers form?
+## Fossils
+DGV|Introduction to fossils
+UGF|Identify and classify fossils
+FPB|Compare fossils to modern organisms
+E86|Compare ancient and modern organisms: use observations to support a hypothesis
 FAF|Interpret evidence from fossils in rock layers
-## Weather & Climate
+## Weather and climate
+FND|Read a thermometer
+GY7|Compare temperatures on thermometers
 UDY|Collect and graph temperature data
 DU6|What's the difference between weather and climate?
 NW8|Weather and climate around the world
 YQM|Weather or climate? Cite text
 5Y4|Use climate data to make predictions
 FVS|Use data to describe climates
-## Water & Natural Hazards
+DNR|Label parts of water cycle diagrams
+## Earth's features
+XPW|Describe the geosphere, biosphere, hydrosphere, and atmosphere
+75W|Identify Earth's land features using photographs
+5EU|Identify Earth's land features using satellite images
 A2S|Describe and graph water on Earth
+CGV|Read a topographic map
+BYG|Select parts of a topographic map
+## Earth events
+Q9Y|Changes to Earth's surface: earthquakes
+WMQ|Changes to Earth's surface: volcanic eruptions
+## Astronomy
+XAU|Shadows
+JKX|Evidence that Earth is round
+RHP|Earth's rotation and orbit
+9FR|Day and night
+5YR|Brightness of the Sun and other stars
+22L|Constellations and the changing night sky
+XYF|Identify phases of the Moon
+DFD|Seasons
+FHM|Identify the planets in the solar system
+S2P|Identify constellations
+## Engineering practices
 G5K|Evaluate multiple design solutions to prevent flooding
 R9W|Identify the best design solution to prevent hurricane damage
+## Units and measurement
+P2Y|Choose customary units of distance
+Y83|Choose metric units of distance
+9DT|Choose customary units of mass
+ELN|Choose metric units of mass
+AFP|Choose customary units of volume
+88G|Choose metric units of volume
+TZV|Abbreviate time and length units
+3S2|Abbreviate mass and volume units

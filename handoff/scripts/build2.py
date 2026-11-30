@@ -19,7 +19,17 @@ def st(subj,order,done):
         if r['subject']==subj and r['code'] not in done: by[r['category']].append(r)
     return [r for c in order for r in by[c]]
 streams={'m':st('Math',MATH_ORDER,dm),'e':st('ELA',ELA_ORDER,de),'s':sci,'h':[x for x in soc if x['code'] not in SS_DONE]}
-print({k:len(v) for k,v in streams.items()}, sum(len(v) for v in streams.values()))
+# Days already lived are kept exactly as they were (frozen_days.json, a copy of those days from the
+# plan in use). Their lessons come out of the streams, and only the rest is spread over later days.
+# To re-spread later in the year, add the newly past days to frozen_days.json first (copy them from
+# lib/schedule.json) and set FREEZE_THROUGH to the last of them.
+FREEZE_THROUGH='2026-11-30'
+frozen=json.load(open('../data/frozen_days.json')) if os.path.exists('../data/frozen_days.json') else []
+assert all(x['d']<=FREEZE_THROUGH for x in frozen)
+for k in streams:
+    used={r[0] for x in frozen for r in x[k]}
+    streams[k]=[l for l in streams[k] if l['code'] not in used]
+print({k:len(v) for k,v in streams.items()}, sum(len(v) for v in streams.values()), 'to spread after', FREEZE_THROUGH)
 # Mesa district calendar
 off=set()
 def rng(a,b):
@@ -30,9 +40,11 @@ sd=[];d=dt.date(2026,11,23)
 while d<=dt.date(2027,5,27):
     if d.weekday()<5 and d not in off: sd.append(d)
     d+=dt.timedelta(1)
-W={0:10,1:10,2:7,3:7,4:10}; wt=sum(W[x.weekday()] for x in sd)
+sd_rest=[x for x in sd if x.isoformat()>FREEZE_THROUGH]
+assert [x['d'] for x in frozen]==[x.isoformat() for x in sd if x.isoformat()<=FREEZE_THROUGH]
+W={0:10,1:10,2:7,3:7,4:10}; wt=sum(W[x.weekday()] for x in sd_rest)
 idx={k:0 for k in streams}; cw=0; days=[]; N=sum(len(v) for v in streams.values()); done_n=0
-for i,x in enumerate(sd,1):
+for i,x in enumerate(sd_rest,len(frozen)+1):
     cw+=W[x.weekday()]
     t=round(N*cw/wt)-done_n; done_n+=t
     day={'d':x.isoformat(),'n':i,'w':x.strftime('%a')}; take={k:0 for k in streams}
@@ -60,6 +72,7 @@ for day in days:
     if x in lastofmonth:
         t.append(['report-'+x.strftime('%Y-%m'),'Submit your '+x.strftime('%B')+' book report','Monthly book report'])
     day['r']=t
+days=frozen+days
 json.dump(days,open('../data/schedule.json','w'),separators=(',',':'))
 c=collections.Counter(); 
 for day in days: c[(day['w'],sum(len(day[k]) for k in 'mehs'))]+=1

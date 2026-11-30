@@ -7,6 +7,7 @@ Sage's 4th grade IXL plan as a Next.js app: a Today view, a Catch-up list, and a
 - Follows the **Mesa Public Schools 2026-27 calendar**: 112 school days, Mon Nov 23, 2026 to Thu May 27, 2027. No school on Nov 11, Nov 25-27 (Thanksgiving), Dec 18 to Jan 1 (winter break), Jan 18 (MLK), Feb 15 (Presidents Day), Mar 8-12 (spring break), Mar 26 (spring holiday) and May 31 (Memorial Day). Early-release days count as school days.
 - Only unfinished IXL skills are planned (as of Nov 22, 2026): 186 math, 152 language arts, 19 science (IXL Arizona Grade 4 science plan) and 123 social studies (IXL Grade 4 social studies). That's 480 lessons, about 4.3 per school day: about 5 on Mon/Tue/Fri and 3-4 on Wed/Thu. Each subject follows IXL's category order.
 - A **Reading & Writing** section each day: 30 minutes of the Warrior Cats book every school day, a weekly writing prompt on the last school day of each week, and a monthly book report on the last school day of Dec through May.
+- Every IXL lesson has an **Open in IXL** button that opens that exact skill in a new tab ("IXL" on phones). Sign the tablet's browser in to IXL as Sage once and the practice goes to her account. Ticking the lesson is still a separate tap.
 - One user, no sign-in. Anyone with the web address can see and tick lessons, so keep the address to yourselves.
 
 ## Try it on your computer

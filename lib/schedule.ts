@@ -1,11 +1,12 @@
 import raw from './schedule.json';
 
-export type Row = [code: string, name: string, category: string];
+/** IXL lessons: [code, name, category, path?]. The optional path (e.g. /math/grade-4/place-value-word-problems) makes the "Open in IXL" link. */
+export type Row = [code: string, name: string, category: string, path?: string];
 /** Reading & writing tasks: [id, text, tag]. The id is used verbatim (no prefix). */
 export type TaskRow = [id: string, text: string, tag: string];
 export type Day = { d: string; n: number; w: string; m: Row[]; e: Row[]; s: Row[]; h: Row[]; r: TaskRow[] };
 export type Subject = 'Math' | 'ELA' | 'Science' | 'Social' | 'Read';
-export type Lesson = { id: string; subj: Subject; code: string; name: string; cat: string };
+export type Lesson = { id: string; subj: Subject; code: string; name: string; cat: string; url?: string };
 
 type DayKey = 'm' | 'e' | 's' | 'h' | 'r';
 export type SubjectInfo = { key: DayKey; subj: Subject; prefix: string; title: string; cls: string };
@@ -38,7 +39,14 @@ export const lid = (subj: Subject, code: string) => BY_SUBJ[subj].prefix + code;
 
 export function lessonsOf(day: Day): Lesson[] {
   return SUBJECTS.flatMap((s) =>
-    (day[s.key] ?? []).map((x) => ({ id: s.prefix + x[0], subj: s.subj, code: x[0], name: x[1], cat: x[2] })),
+    (day[s.key] ?? []).map((x) => ({
+      id: s.prefix + x[0],
+      subj: s.subj,
+      code: x[0],
+      name: x[1],
+      cat: x[2],
+      url: s.subj !== 'Read' && x[3] ? 'https://www.ixl.com' + x[3] : undefined,
+    })),
   );
 }
 

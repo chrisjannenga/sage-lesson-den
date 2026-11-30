@@ -133,7 +133,7 @@ An array with one object per **school day** (days off are simply absent):
 }
 ```
 
-- `m`, `e`, `s`, `h` rows are `[code, lesson name, IXL category]`. Math/ELA/science codes are IXL "permacodes" (3 characters). Social studies has no permacode on IXL, so the code is the skill's URL slug.
+- `m`, `e`, `s`, `h` rows are `[code, lesson name, IXL category, IXL path]`. The path (for example `/math/grade-4/place-value-word-problems`) makes the "Open in IXL" link and is optional; it comes from `handoff/data/ixl_paths.json` (section 9). Math/ELA/science codes are IXL "permacodes" (3 characters). Social studies has no permacode on IXL, so the code is the skill's URL slug.
 - The category is shown as the "focus" line next to each section title (for example "Regions of the United States").
 - `r` rows are `[id, text, tag]`. The tag is shown under the text.
 
@@ -194,7 +194,7 @@ Rules:
 
 All in one client component. Main pieces:
 
-- `LessonRow`: a `<label>` wrapping a visually hidden checkbox and the paw box, so the whole row is clickable, the checkbox is keyboard-operable, and screen readers read the lesson name. Ticked rows get a green paw and strike-through.
+- `LessonRow`: a `.lrow` wrapper holding a `<label>` (a visually hidden checkbox and the paw box, so the whole label is clickable, the checkbox is keyboard-operable, and screen readers read the lesson name) and, for IXL lessons, an "Open in IXL" link to that skill in a new tab. The link sits outside the label, so tapping it never ticks the lesson. Ticked rows get a green paw and strike-through.
 - `SubjectSection`: coloured heading, focus line (categories in order), "n of m" count.
 - `DaySections`: loops `SUBJECTS` for one day. `onlyOpen` hides ticked items (used by Catch-up).
 - `Hero`: greeting, sub-line, progress bar with walking cat, "n of m checked off", "Purr-fect!" at 100%. When the last item of today is ticked, the cat does a little hop (`cheer`), skipped if the device asks for reduced motion.
@@ -243,7 +243,8 @@ Finished social studies skills are listed in `SS_DONE` inside `build2.py` itself
 3. Decides how many lessons each day gets. Weights are Mon/Tue/Fri = 10 and Wed/Thu = 7. A running total is rounded each day (cumulative rounding), so the totals add up exactly with no lumps.
 4. Fills each day's slots one at a time, always from the subject that is **furthest behind its fair share** so far. All four subjects progress together and finish together.
 5. Adds Reading & Writing: a daily reading task; on the last school day of each week, a writing prompt cycling through 8 prompts; on the last school day of each month (except November), a book report.
-6. Writes `../data/schedule.json` and prints a summary (lessons per weekday, task counts, report dates, average per day).
+6. Adds each lesson's IXL path from `../data/ixl_paths.json` (made by `ixl_paths.py` from saved IXL Grade 4 pages and Arizona Grade 4 plans; see the top of that script). Codes without a path just get no link.
+7. Writes `../data/schedule.json` and prints a summary (lessons per weekday, task counts, report dates, average per day).
 
 **To re-run it** (for example, when Sage falls behind and the rest of the year needs re-spreading):
 

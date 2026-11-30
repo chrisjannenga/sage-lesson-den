@@ -1,4 +1,4 @@
-import json, datetime as dt, collections, re
+import json, datetime as dt, collections, re, os
 rows = json.load(open('../data/lessons.json'))
 def parse(fn, strip=False):
     out=[]; cat=None
@@ -8,6 +8,7 @@ def parse(fn, strip=False):
         if ln.strip():
             c,n=ln.split('|',1); out.append({'code':c,'name':n,'category':cat})
     return out
+PATHS=json.load(open('../data/ixl_paths.json')) if os.path.exists('../data/ixl_paths.json') else {}  # made by ixl_paths.py
 sci=parse('../data/sci_raw.txt'); soc=parse('../data/ss_raw.txt')
 SS_DONE={'read-and-create-timelines-with-bce-and-ce'}
 dm=set(open('../data/done_math.txt').read().strip().split(',')); de=set(open('../data/done_ela.txt').read().strip().split(','))
@@ -40,7 +41,8 @@ for i,x in enumerate(sd,1):
         take[k]+=1
     for k,v in streams.items():
         chunk=v[idx[k]:idx[k]+take[k]]; idx[k]+=take[k]
-        day[k]=[[l['code'],l['name'],l['category']] for l in chunk]
+        # Row: [code, name, category, IXL path]. The path (from ixl_paths.json) makes the "Open in IXL" link.
+        day[k]=[[l['code'],l['name'],l['category']]+([PATHS[l['code']]] if l['code'] in PATHS else []) for l in chunk]
     days.append(day)
 assert all(idx[k]==len(streams[k]) for k in streams)
 # tasks

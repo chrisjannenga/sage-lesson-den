@@ -45,18 +45,29 @@ function syncNote(status: Status) {
 function LessonRow({ l, done, onToggle }: { l: Lesson; done: Done; onToggle: Toggle }) {
   const on = done.has(l.id);
   return (
-    <label className={'lesson' + (on ? ' is-done' : '')}>
-      <input type="checkbox" checked={on} onChange={(e) => onToggle([l.id], e.target.checked)} />
-      <span className="paw">
-        <svg aria-hidden="true">
-          <use href="#paw" />
-        </svg>
-      </span>
-      <span className="ltxt">
-        <span className="lname">{l.name}</span>
-        <span className="code">{codeLabel(l)}</span>
-      </span>
-    </label>
+    <div className={'lrow' + (on ? ' is-done' : '')}>
+      <label className="lesson">
+        <input type="checkbox" checked={on} onChange={(e) => onToggle([l.id], e.target.checked)} />
+        <span className="paw">
+          <svg aria-hidden="true">
+            <use href="#paw" />
+          </svg>
+        </span>
+        <span className="ltxt">
+          <span className="lname">{l.name}</span>
+          <span className="code">{codeLabel(l)}</span>
+        </span>
+      </label>
+      {l.url && (
+        <a className="ixl-go" href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${l.name} in IXL (new tab)`}>
+          <span className="go-long">Open in IXL</span>
+          <span className="go-short" aria-hidden="true">IXL</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path d="M6 3h7v7M13 3 4 12" />
+          </svg>
+        </a>
+      )}
+    </div>
   );
 }
 
